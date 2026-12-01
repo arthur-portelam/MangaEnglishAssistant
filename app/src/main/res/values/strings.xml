@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Manga English Assistant</string>
+    <string name="notification_channel_name">Assistente Flutuante</string>
+    <string name="notification_channel_description">Mantém a bolha do Manga English Assistant ativa sobre outros aplicativos.</string>
+    <string name="notification_title">Manga English Assistant ativo</string>
+    <string name="notification_text">Toque na bolha flutuante para capturar e estudar trechos de mangá.</string>
+    <string name="notification_action_stop">Encerrar</string>
+    <string name="overlay_bubble_cd">Abrir painel do Manga English Assistant</string>
+    <string name="overlay_panel_title">Manga English</string>
+    <string name="overlay_panel_level_badge">A1–A2</string>
+    <string name="overlay_panel_status">Capture um balão de fala em inglês e escolha Understand, Translate ou Learn.</string>
+    <string name="overlay_panel_capture_cta">Capturar trecho</string>
+    <string name="overlay_panel_loading_ocr">Lendo texto do mangá…</string>
+    <string name="overlay_panel_loading_ai">Consultando tutor de inglês…</string>
+    <string name="overlay_panel_review_label">Texto extraído (revise se necessário):</string>
+    <string name="overlay_panel_review_hint">O texto reconhecido aparecerá aqui…</string>
+    <string name="overlay_panel_copy">Copiar</string>
+    <string name="overlay_panel_clear">Limpar</string>
+    <string name="overlay_panel_copied_feedback">Texto copiado para a área de transferência.</string>
+    <string name="overlay_mode_understand">Understand</string>
+    <string name="overlay_mode_translate">Translate</string>
+    <string name="overlay_mode_learn">Learn</string>
+    <string name="overlay_chat_hint">Pergunte sobre esse trecho…</string>
+    <string name="overlay_chat_send">Enviar</string>
+    <string name="overlay_save_vocabulary">★ Salvar no Vocabulário</string>
+    <string name="overlay_vocabulary_saved_feedback">Salvo no Vocabulário para revisão!</string>
+    <string name="overlay_panel_minimize">Minimizar</string>
+    <string name="overlay_panel_stop">Encerrar</string>
+    <string name="overlay_selector_hint">Arraste sobre o balão de fala</string>
+    <string name="overlay_selector_too_small">Selecione uma área maior</string>
+    <string name="overlay_selector_cancel">Cancelar</string>
+</resources>

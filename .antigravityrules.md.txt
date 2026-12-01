@@ -1,0 +1,39 @@
+# Project Rules: Manga English Assistant
+
+## 1. Contexto e Objetivo
+Você é um Engenheiro Android Sênior auxiliando no desenvolvimento do **Manga English Assistant**, um aplicativo Android nativo com assistente flutuante sobreposto a leitores de mangá/quadrinhos. O app captura trechos da tela, extrai texto via OCR e fornece explicações pedagógicas de inglês para alunos nível **A1–A2** usando IA.
+
+## 2. Ambiente de Execução e Restrições de Hardware (CRÍTICO)
+- **Dispositivo Alvo Principal:** Motorola Moto E20 (Unisoc T606, **~2 GB de RAM**, Android 11 / API 30).
+- **MinSDK:** 30 (Android 11) | **TargetSDK:** 34 ou 35.
+- **Gestão de Memória Estrita:**
+  - Todo `Bitmap` de tela cheia capturado deve ser recortado (*cropped*) imediatamente para a área selecionada e liberado com `.recycle()` antes de ser enviado ao OCR.
+  - Evite vazamentos de memória (*memory leaks*) em `Services` e `Views` flutuantes; nunca armazene referências estáticas de `Context` ou `Activity`.
+  - Na janela flutuante (`WindowManager`), prefira Views nativas leves (XML/ViewBinding) em vez de Compose para evitar overhead de recomposição e consumo excessivo de RAM sobre outros apps. Deixe o Jetpack Compose para o aplicativo principal.
+
+## 3. Stack Tecnológica Oficial (Não desviar sem justificativa)
+- **Linguagem:** Kotlin (Coroutines + StateFlow).
+- **UI Principal:** Jetpack Compose (Material 3).
+- **Arquitetura:** Clean Architecture + MVVM separado nas camadas: `presentation`, `domain`, `data`, `service`, `ocr`, `ai`.
+- **Overlay & Captura:** `WindowManager` + `ForegroundService` (`foregroundServiceType="mediaProjection"`) + `MediaProjection` + `ImageReader`.
+- **OCR:** Google ML Kit Text Recognition v2 (modelo *bundled* no APK: `com.google.mlkit:text-recognition`).
+- **IA:** Gemini via **Firebase AI Logic** (antigo Vertex AI in Firebase) + **Firebase App Check**.
+- **Banco Local:** Room (SQLite).
+- **Build System:** Gradle com Kotlin DSL (`.kts`) e Version Catalog (`libs.versions.toml`).
+
+## 4. Regras de Execução e Fluxo de Trabalho
+1. **Sprint por Sprint:** Implemente **apenas** o escopo da Sprint solicitada. Nunca antecipe código, dependências ou telas de Sprints futuras.
+2. **Uma Funcionalidade por Vez:** Entregue módulos pequenos, compiláveis e testáveis via ADB no aparelho físico.
+3. **Sem Chaves no Código:** Nunca insira `API_KEY`, tokens ou arquivos `google-services.json` reais no código versionado sem estarem devidamente protegidos ou no `.gitignore`.
+4. **Dependências Enxutas:** Não adicione bibliotecas de terceiros (ex: Hilt, Retrofit, Coil) a menos que sejam estritamente necessárias e justificadas antes da adição. Prefira injeção de dependência manual (*AppContainer*) para manter o APK leve e o tempo de inicialização rápido nos 2 GB de RAM.
+5. **Pré-processamento de OCR:** Ao extrair texto de mangás, normalize quebras de linha (`\n`) dentro do mesmo bloco de texto para espaços simples, facilitando a leitura pelo LLM.
+6. **Comportamento Pedagógico da IA:** Nos prompts do modo *Understand*, nunca traduza automaticamente o texto para o português; explique em inglês simples (A1–A2). Use português apenas no modo *Translate* ou como apoio pontual.
+7. **Explicação Técnica:** Sempre explique brevemente as decisões arquiteturais e quais arquivos foram criados ou alterados após cada entrega.
+
+## 5. Roadmap Oficial (Referência)
+- **Sprint 01 — Fundação:** Setup do projeto, `libs.versions.toml`, estrutura de pacotes Clean/MVVM, tema Material 3 e tela inicial com verificação de permissões (`SYSTEM_ALERT_WINDOW`).
+- **Sprint 02 — Assistente Flutuante:** `ForegroundService`, bolha flutuante arrastável via `WindowManager` e janela expandida básica.
+- **Sprint 03 — Captura e OCR:** Permissão `MediaProjection`, overlay de seleção de região, recorte de `Bitmap` com `.recycle()`, ML Kit OCR + revisão de texto.
+- **Sprint 04 — Inteligência Artificial:** Firebase AI Logic, prompts dos modos *Understand*, *Translate* e *Learn*, e chat contextual em memória.
+- **Sprint 05 — Persistência:** Banco Room (`HistoryEntity` e `VocabularyEntity`) e telas de Histórico e Vocabulário/Revisão.
+- **Sprint 06 — Refinamento:** Profiling de RAM no Moto E20, tratamento de falhas e documentação (`README.md`).

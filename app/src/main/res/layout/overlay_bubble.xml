@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:clipToPadding="false"
+    android:padding="4dp">
+
+    <TextView
+        android:id="@+id/bubbleButton"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:background="@drawable/bg_overlay_bubble"
+        android:clickable="true"
+        android:contentDescription="@string/overlay_bubble_cd"
+        android:elevation="6dp"
+        android:focusable="false"
+        android:gravity="center"
+        android:text="Aa"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+</FrameLayout>
